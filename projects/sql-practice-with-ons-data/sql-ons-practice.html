@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link href="../picu-core-styles.css" rel="stylesheet" />
+        <link href="../picu-class-styles.css" rel="stylesheet"/>
+        <title>Picu Papel Home</title>
+    </head>
+    <body>
+        <header>
+            <p><a href="../index.html" aria-label="Homepage">Picu Papel</a> -> <a href="../blog.html" aria-label="Blog Home">Blog</a> -> Projects -> SQL practice with ONS data</p>
+        </header>
+        <main>
+            <h2>SQL Practice with ONS Data</h2>
+            <h3>Introduction</h3>
+            <p>This project is to practice my SQL skills. Having downloaded the Register of Geographic Codes (2026) (<a href="https://geoportal.statistics.gov.uk")>link</a>), my aim is to first explore loading this into an SQLite database locally in a highly normalised form (one property per table). Then, I will create denormalised forms of those tables and keep them updated with triggers (I prefer this to Views, though note they now take up physical space on disk).</p>
+            <h3>Rules of the Project</h3>
+            <p>To ensure my learning is from the ground up, I will be importing this (relatively small) dataset manually.</p>
+            <ol>
+                <li>No automated importing or scripts - pure terminal SQL commands</li>
+                <li>No DBeaver for viewing the dataset</li>
+            </ol>
+            <p>Let's begin!</p>
+            <h3>Setting up SQLite</h3>
+            <p>My Macbook already comes pre-installed with SQLite 3.</p>
+            <p>To run it simply use: <code>sqlite3</code>. This opens an in-memory database because you haven't specified the name of a new or existing one. Once inside this database, I also checked the version of my SQLite3 installation with <code>.version</code> and scanned through the help topics with <code>.help</code>. The official documentation can be found <a href="https://sqlite.org/docs.html">here</a>.</p>
+            <p>Setup decisions:</p>
+            <ul>
+                <li>Strict tables - for strict column datatypes (SQLite is loosely typed by default)</li>
+                <li>Dates stored as Unix timestamps in Integer datatype</li>
+                <li>Foreign Keys turned on (off by default)</li>
+                <li>Primary Keys will be set to non-null and unique (nullable by default in SQLite)</li>
+                <li>ASCII characters only for TEXT - this isn't directly enforceable without use of a glob statement, which I will avoid while learning SQL so I will keep this in my brain's memory!</li>
+                <li>Lower case only for TEXT - this will be enforced with a CHECK constraint</li>
+                <li>Following their documentation, use single quotes for string literals (despite double ones technically working)</li>
+                <li>No reserved words in SQL used as names (even though SQLite is relaxed)</li>
+                <li>I'm unsure of this decision, but in SQLite there are in effect three ways os setting up an indexed (B-tree) row ID. If you don't specify one, it automatically creates an integer one and links this to any primary key. If you set up a primary key that is already an integer, then SQLite uses this instead as row ID. And if you state explicitly "no row ID" on table creation, then only your own specified primary key will exist and if none is specified then you get a spooky table without any ID! Clearly the third option isn't useful to me, but I'm also not looking for performance (yet) as I'm practicing... so do I go for no row ID when I already have a unique identifier (e.g. the 9-character GIS code), or keep the integer row ID as well...? Let's try it and use <code>without rowid</code> for practice.</li>
+                <li>When running complex SQL, run it from files via SQLite3 <code>.read</code> command to avoid typos and record historical SQL</li>
+            </ul>
+            <h3>Schema for ONS Geographica Entities</h3>
+            <p>After some trial and error (e.g. putting the STRICT and NOROWID together at the end of the CREATE statements) I had my first working schema! The code can be found <a href="">here</a>. A couple of notes:</p>
+            <ul>
+                <li>You can inspect your tables with the <code>.tables</code> command</li>
+                <li>You can inspect your schema with the <code>.schema</code> but note that sqlite being an elementary database system it doesn't do clever storage of this. Rather, it just saves all your successful raw SQL commands to a big log-like store for regurgitation later which is why my schema even had my comments!</li>
+            </ul>
+            <p>Next step was to input the relevant data which I did using <a href="">this</a> code.</p>
+        </main>
+        <footer>
+            <p>Picu Papel</p>
+        </footer>
+    </body>
+</html>
