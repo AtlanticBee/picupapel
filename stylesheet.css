@@ -3,6 +3,7 @@
   --bg-color: light-dark(white, rgb(72, 72, 72));
   --text-color: light-dark(black, rgb(239, 239, 239));
   --accent: light-dark(rgb(196, 202, 233), rgb(88, 133, 239));
+  --link: light-dark()
 }
 
 *{
@@ -43,12 +44,19 @@ ul, ol{
 
 h1{
   font-size: 3rem;
-  font-weight: 400;
+  font-weight: 200;
+}
+
+h2{
+  font-size: 1.5rem;
+  font-weight: 200;
+  text-decoration: underline;
 }
 
 h3{
-  text-decoration: underline;
-  font-weight: 400;
+  text-indent: 1rem;
+  font-style: italic;
+  font-weight: 200;
 }
 
 footer p {
@@ -59,17 +67,12 @@ header p {
   text-align: center;
 }
 
-/* For table of contents */
-
-/* Stands for definition term */
-dt {
-  font-weight: bold;
-  white-space: nowrap;
-  margin-right: 1rem;
-}
-/* Stands for definition description */
-dd {
+li{
+  list-style-type: " - ";
+  list-style-position: inside;
   margin-left: 1rem;
-  /* Failsafe. If a word is too long for the screen width instead of creating a scrollbar it will break. */
-  overflow-wrap: break-word;
+}
+
+address{
+  margin-left: 1rem;
 }
